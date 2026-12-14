@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7f4">
+  <title>PlayVerse Arcade</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar" id="sidebar">
+    <h2 class="brand">🎮 Play<span>Verse</span></h2>
+    <p class="side-title">MENU</p>
+    <button class="nav active" data-view="home">⌂ <span>Home</span></button>
+    <button class="nav" data-view="games">▦ <span>All Games</span></button>
+    <button class="nav" data-view="leaderboard">♛ <span>Leaderboard</span></button>
+    <button class="nav" data-view="profile">◉ <span>Players & Profiles</span></button>
+    <p class="side-title">GAMES</p>
+    <div id="gameNav"></div>
+    <div class="side-bottom">
+      <div class="avatar" id="sideAvatar">P1</div>
+      <strong id="sideName">Player 1</strong>
+      <button class="sound-btn" id="soundToggle">♫ Sound: On</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-btn" id="mobileMenu" aria-label="Open menu">☰</button>
+      <div><small>YOUR PERSONAL ARCADE</small><h1 id="pageTitle">Welcome to PlayVerse</h1></div>
+      <button class="primary-btn" id="quickPlay">Quick Play ↗</button>
+    </header>
+
+    <section class="view active" id="homeView">
+      <div class="hero">
+        <div>
+          <span class="tag">✦ YOUR NEXT ADVENTURE STARTS HERE</span>
+          <h2>Play more.<br><span>Score higher.</span></h2>
+          <p>Eight mini-games, player profiles and three difficulty levels. Your arcade, your rules.</p>
+          <button class="primary-btn" id="exploreGames">Explore Games →</button>
+        </div>
+        <div class="hero-icon">🕹️</div>
+      </div>
+      <div class="section-title">
+        <div><small>PICK YOUR CHALLENGE</small><h2>Featured Games</h2></div>
+        <button class="link-btn" data-goto="games">View all →</button>
+      </div>
+      <div class="game-grid" id="featuredGrid"></div>
+      <div class="stats">
+        <div class="stat"><span>🎯</span><div>Games played<strong id="totalGames">0</strong></div></div>
+        <div class="stat"><span>⭐</span><div>Total points<strong id="totalPoints">0</strong></div></div>
+        <div class="stat"><span>♛</span><div>Players<strong id="totalPlayers">1</strong></div></div>
+      </div>
+    </section>
+
+    <section class="view" id="gamesView">
+      <div class="section-title"><div><small>THE ARCADE</small><h2>All Games</h2></div></div>
+      <div class="game-grid" id="allGamesGrid"></div>
+    </section>
+
+    <section class="view" id="leaderboardView">
+      <div class="section-title"><div><small>THE HALL OF FAME</small><h2>Leaderboard</h2></div></div>
+      <div class="panel">
+        <div class="table-head"><span>RANK</span><span>PLAYER</span><span>GAMES</span><span>POINTS</span></div>
+        <div id="leaderboardRows"></div>
+      </div>
+    </section>
+
+    <section class="view" id="profileView">
+      <div class="section-title"><div><small>YOUR PLAYER SPACE</small><h2>Players & Profiles</h2></div></div>
+      <div class="profile-layout">
+        <div class="panel">
+          <h3>Create a player</h3>
+          <form id="profileForm">
+            <label for="playerName">Player name</label>
+            <input id="playerName" maxlength="18" placeholder="Enter player name" required>
+            <button class="primary-btn" type="submit">＋ Add Player</button>
+          </form>
+          <p class="hint">Each player has separate points and game statistics.</p>
+        </div>
+        <div class="panel"><h3>Your Players</h3><div id="profileList"></div></div>
+      </div>
+    </section>
+
+    <section class="view" id="gameView">
+      <div class="game-topline">
+        <button class="link-btn" id="backToGames">← Back to Games</button>
+        <span>Playing as <b id="playingAs">Player 1</b></span>
+      </div>
+      <div class="game-heading">
+        <div><small id="gameCategory">MINI GAME</small><h2 id="gameTitle">Game</h2><p id="gameDescription"></p></div>
+        <div class="game-settings">
+          <label for="difficulty">Difficulty</label>
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+          <div class="game-points">YOUR POINTS<strong id="gamePoints">0</strong></div>
+        </div>
+      </div>
+      <div class="panel game-panel" id="gameStage"></div>
+    </section>
+    <footer>PLAYVERSE • MADE FOR FUN</footer>
+  </main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>
