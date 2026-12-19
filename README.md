@@ -1,4 +1,4 @@
- 🎮 PlayVerse – Your Ultimate Gaming Zone
+ 🎮 PLAYVERSE – YOUR ULTIMATE GAMING ZONE 
 
 \<p align="center">   \<strong>Play More. Score Higher. Have Fun!\</strong> \</p>
 
